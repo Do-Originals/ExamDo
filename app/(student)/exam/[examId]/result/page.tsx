@@ -4,7 +4,7 @@ import { DoLogo } from "@/components/brand/DoLogo";
 import { Badge } from "@/components/ui/Badge";
 import { getCurrentUserProfile } from "@/lib/auth";
 import { formatDateTimeIST } from "@/lib/time";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import type { Tables } from "@/lib/supabase/types";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +19,7 @@ export default async function ResultPage({
   const { examId } = await params;
   const { session: sessionId } = await searchParams;
   const current = await getCurrentUserProfile();
-  const supabase = await createSupabaseServerClient();
+  const supabase = getSupabaseAdmin();
 
   const query = supabase
     .from("exam_sessions")

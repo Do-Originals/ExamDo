@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { ExamShell } from "@/components/exam/ExamShell";
 import { getCurrentUserProfile } from "@/lib/auth";
 import type { ExamQuestionView } from "@/lib/exam-types";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import type { Option, Tables } from "@/lib/supabase/types";
 
 export const dynamic = "force-dynamic";
@@ -16,7 +16,7 @@ export default async function TakeExamPage({ params }: { params: Promise<{ examI
   const current = await getCurrentUserProfile();
   if (!current) redirect("/login");
 
-  const supabase = await createSupabaseServerClient();
+  const supabase = getSupabaseAdmin();
   const { data: examData } = await supabase.from("exams").select("*").eq("id", examId).eq("is_active", true).single();
   const exam = examData as Tables<"exams"> | null;
   if (!exam) redirect("/");

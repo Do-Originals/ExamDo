@@ -3,7 +3,7 @@ import { AlertTriangle, CheckCircle2, Clock, ShieldCheck } from "lucide-react";
 import { DoLogo } from "@/components/brand/DoLogo";
 import { Badge } from "@/components/ui/Badge";
 import { getCurrentUserProfile } from "@/lib/auth";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import type { Tables } from "@/lib/supabase/types";
 import { StartExamButton } from "./StartExamButton";
 
@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export default async function InstructionsPage({ params }: { params: Promise<{ examId: string }> }) {
   const { examId } = await params;
   const current = await getCurrentUserProfile();
-  const supabase = await createSupabaseServerClient();
+  const supabase = getSupabaseAdmin();
 
   const { data: examData } = await supabase.from("exams").select("*").eq("id", examId).eq("is_active", true).single();
   const exam = examData as Tables<"exams"> | null;

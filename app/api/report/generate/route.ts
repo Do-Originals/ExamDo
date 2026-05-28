@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { isRouteResponse, requireRouteRole } from "@/lib/auth";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
-
+import { getSupabaseAdmin } from "@/lib/supabase/admin";
+ 
 export async function GET(request: Request) {
   const auth = await requireRouteRole("admin");
   if (isRouteResponse(auth)) return auth.response;
@@ -13,7 +13,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "sessionId is required." }, { status: 422 });
   }
 
-  const supabase = await createSupabaseServerClient();
+  const supabase = getSupabaseAdmin();
   const { data: session, error } = await supabase
     .from("exam_sessions")
     .select("*, profiles(*), exams(*)")

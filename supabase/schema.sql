@@ -138,32 +138,4 @@ BEGIN
 END;
 $$ LANGUAGE plpgsql;
 
-CREATE POLICY "admin_full_access_profiles" ON profiles
-  FOR ALL USING (
-    check_user_role('admin')
-  );
-
-CREATE POLICY "admin_full_access_exams" ON exams
-  FOR ALL USING (
-    check_user_role('admin')
-  );
-
-CREATE POLICY "admin_full_access_questions" ON questions
-  FOR ALL USING (
-    check_user_role('admin')
-  );
-
-CREATE POLICY "admin_full_access_sessions" ON exam_sessions
-  FOR ALL USING (
-    check_user_role('admin')
-  );
-
-CREATE POLICY "admin_full_access_answers" ON answers
-  FOR ALL USING (
-    check_user_role('admin')
-  );
-
-CREATE POLICY "admin_full_access_violations" ON violations
-  FOR ALL USING (
-    check_user_role('admin')
-  );
+-- Admin access is handled via service_role key (bypasses RLS), so no admin policies needed.

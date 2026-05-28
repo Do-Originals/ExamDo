@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { isRouteResponse, requireRouteRole } from "@/lib/auth";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import type { Tables } from "@/lib/supabase/types";
 
 const startExamSchema = z.object({
@@ -19,7 +19,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid exam start request." }, { status: 422 });
   }
 
-  const supabase = await createSupabaseServerClient();
+  const supabase = getSupabaseAdmin();
   const { data: examData, error: examError } = await supabase
     .from("exams")
     .select("*")

@@ -4,7 +4,7 @@ import { DoLogo } from "@/components/brand/DoLogo";
 import { SignOutButton } from "@/components/SignOutButton";
 import { Badge } from "@/components/ui/Badge";
 import { getCurrentUserProfile } from "@/lib/auth";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import type { ExamStatus, Tables } from "@/lib/supabase/types";
 
 export const dynamic = "force-dynamic";
@@ -33,7 +33,7 @@ function statusBadge(status: ExamStatus | null | undefined) {
 
 export default async function StudentHomePage() {
   const current = await getCurrentUserProfile();
-  const supabase = await createSupabaseServerClient();
+  const supabase = getSupabaseAdmin();
 
   const { data: examsData } = await supabase
     .from("exams")

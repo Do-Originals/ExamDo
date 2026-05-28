@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { isRouteResponse, requireRouteRole } from "@/lib/auth";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import type { Inserts, Tables } from "@/lib/supabase/types";
 import { autosaveSchema } from "@/lib/validations";
 
@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   }
 
   const input = parsed.data;
-  const supabase = await createSupabaseServerClient();
+  const supabase = getSupabaseAdmin();
 
   const { data: sessionData, error: sessionError } = await supabase
     .from("exam_sessions")

@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { isRouteResponse, requireRouteRole } from "@/lib/auth";
 import { ExamSubmissionError, gradeAndSubmitExam } from "@/lib/exam-submission";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { getSupabaseAdmin } from "@/lib/supabase/admin";
 import { submitExamSchema } from "@/lib/validations";
 
 export async function POST(request: Request) {
@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   }
 
   const input = parsed.data;
-  const supabase = await createSupabaseServerClient();
+  const supabase = getSupabaseAdmin();
 
   try {
     const result = await gradeAndSubmitExam({
