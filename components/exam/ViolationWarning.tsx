@@ -44,7 +44,7 @@ export function ViolationWarning({
         <p className="mt-4 text-lg font-semibold text-white">{humanizeViolation(lastType)}</p>
         <p className="mt-2 text-sm text-red-100/80">
           {locked
-            ? "Your exam has been submitted automatically. You will be redirected to the result screen."
+            ? "Your exam has been submitted automatically. Thank you!"
             : `${Math.max(maxViolations - count, 0)} more violation${maxViolations - count === 1 ? "" : "s"} before auto-submit.`}
         </p>
         {!locked ? (
