@@ -48,18 +48,6 @@ export function useAntiCheat(sessionId: string, maxViolations: number) {
   }, [logViolation]);
 
   useEffect(() => {
-    const handleVisibility = () => {
-      if (document.hidden) {
-        void logViolation("tab_switch", {
-          hidden_at: new Date().toISOString(),
-        });
-      }
-    };
-
-    const handleBlur = () => {
-      void logViolation("window_blur", { timestamp: Date.now() });
-    };
-
     const handleFullscreen = () => {
       if (!document.fullscreenElement) {
         void logViolation("fullscreen_exit");
@@ -156,8 +144,6 @@ export function useAntiCheat(sessionId: string, maxViolations: number) {
     });
     resetIdleTimer();
 
-    document.addEventListener("visibilitychange", handleVisibility);
-    window.addEventListener("blur", handleBlur);
     document.addEventListener("fullscreenchange", handleFullscreen);
     document.addEventListener("contextmenu", handleContextMenu);
     document.addEventListener("keydown", handleKeydown, true);
@@ -169,8 +155,6 @@ export function useAntiCheat(sessionId: string, maxViolations: number) {
     document.addEventListener("dragstart", blockDrag);
 
     return () => {
-      document.removeEventListener("visibilitychange", handleVisibility);
-      window.removeEventListener("blur", handleBlur);
       document.removeEventListener("fullscreenchange", handleFullscreen);
       document.removeEventListener("contextmenu", handleContextMenu);
       document.removeEventListener("keydown", handleKeydown, true);

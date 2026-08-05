@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, ArrowRight, MonitorX, Send } from "lucide-react";
+import { ArrowLeft, ArrowRight, Send } from "lucide-react";
 import { DoLogo } from "@/components/brand/DoLogo";
 import { ExamTimer } from "@/components/exam/ExamTimer";
 import { ProgressBar } from "@/components/exam/ProgressBar";
@@ -28,7 +28,6 @@ export function ExamShell({
   initialAnswers: Record<string, Option | null>;
 }) {
   const router = useRouter();
-  const [desktopReady, setDesktopReady] = useState(true);
   const initialize = useExamStore((state) => state.initialize);
   const answers = useExamStore((state) => state.answers);
   const currentQuestion = useExamStore((state) => state.currentQuestion);
@@ -47,7 +46,6 @@ export function ExamShell({
   const question = questions[currentQuestion] ?? questions[0];
 
   useEffect(() => {
-    setDesktopReady(window.innerWidth >= 900);
     initialize({
       sessionId: session.id,
       answers: initialAnswers,
@@ -89,20 +87,6 @@ export function ExamShell({
     await submitExam(session.id);
     router.replace(`/exam/${exam.id}/result?session=${session.id}`);
   };
-
-  if (!desktopReady) {
-    return (
-      <main className="flex min-h-screen items-center justify-center px-6">
-        <section className="glass-card max-w-lg p-8 text-center">
-          <MonitorX className="mx-auto size-12 text-[var(--danger)]" aria-hidden />
-          <h1 className="mt-4 font-display text-3xl font-bold">Desktop browser required</h1>
-          <p className="mt-3 text-sm text-[var(--text-secondary)]">
-            Exams must be taken on a desktop/laptop browser.
-          </p>
-        </section>
-      </main>
-    );
-  }
 
   if (!question) {
     return (
