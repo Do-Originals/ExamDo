@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Eye, KeyRound, Search, Trash2 } from "lucide-react";
+import { Eye, KeyRound, Search, Trash2, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 
@@ -52,6 +52,17 @@ export function StudentTable({ students }: { students: StudentTableRow[] }) {
     const confirmed = window.confirm(`This will delete all exam data for ${student.fullName}. This cannot be undone.`);
     if (!confirmed) return;
     const response = await fetch("/api/admin/students/delete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ studentId: student.id }),
+    });
+    if (response.ok) router.refresh();
+  };
+
+  const resetSession = async (student: StudentTableRow) => {
+    const confirmed = window.confirm(`This will delete the exam session and allow ${student.fullName} to retake the exam. This cannot be undone.`);
+    if (!confirmed) return;
+    const response = await fetch("/api/admin/students/reset-session", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ studentId: student.id }),
@@ -121,6 +132,7 @@ export function StudentTable({ students }: { students: StudentTableRow[] }) {
                       <Eye className="size-4" aria-hidden />
                     </Link>
                     <Button size="icon" variant="secondary" onClick={() => void resetPassword(student)} aria-label="Reset password" icon={<KeyRound className="size-4" />} />
+                    <Button size="icon" variant="secondary" onClick={() => void resetSession(student)} aria-label="Reset exam session" icon={<RotateCcw className="size-4" />} />
                     <Button size="icon" variant="danger" onClick={() => void deleteStudent(student)} aria-label="Delete student" icon={<Trash2 className="size-4" />} />
                   </div>
                 </td>
